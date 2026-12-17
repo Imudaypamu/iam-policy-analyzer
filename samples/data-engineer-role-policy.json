@@ -1,0 +1,47 @@
+﻿{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GlueJobs",
+      "Effect": "Allow",
+      "Action": ["glue:CreateJob", "glue:StartJobRun", "glue:GetJob*", "glue:UpdateJob"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PassAnyRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "*"
+    },
+    {
+      "Sid": "RawZoneRead",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::acme-raw-zone/*"
+    },
+    {
+      "Sid": "CuratedZoneWrite",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::acme-curated-zone"
+    },
+    {
+      "Sid": "Secrets",
+      "Effect": "Allow",
+      "Action": ["secretsmanager:GetSecretValue", "kms:Decrypt"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AthenaAll",
+      "Effect": "Allow",
+      "Action": "athena:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:123456789012:log-group:/aws-glue/*"
+    }
+  ]
+}

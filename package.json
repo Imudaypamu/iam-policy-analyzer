@@ -1,0 +1,43 @@
+{
+  "name": "iam-policy-analyzer",
+  "displayName": "IAM Policy Analyzer",
+  "description": "Security-review AWS IAM policies in VS Code: least-privilege findings, 16 privilege-escalation paths, S3 ARN mismatches, public/cross-account principals, an access-level matrix and a request simulator. Works on JSON, CloudFormation and Terraform heredocs.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#7a1f1f", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/iam-policy-analyzer.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/iam-policy-analyzer/issues" },
+  "homepage": "https://github.com/Imudaypamu/iam-policy-analyzer#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Visualization", "Other"],
+  "keywords": ["aws", "iam", "policy", "security", "least privilege", "privilege escalation", "s3", "terraform", "cloudformation", "devsecops"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:json", "onLanguage:jsonc", "onLanguage:terraform", "workspaceContains:**/*.tf"],
+  "contributes": {
+    "commands": [
+      { "command": "iamAnalyzer.analyzeFile", "title": "Analyze IAM Policy in This File", "category": "IAM Policy Analyzer", "icon": "$(shield)" },
+      { "command": "iamAnalyzer.open", "title": "Open IAM Policy Analyzer", "category": "IAM Policy Analyzer" },
+      { "command": "iamAnalyzer.workspace", "title": "Scan Workspace Policies", "category": "IAM Policy Analyzer" },
+      { "command": "iamAnalyzer.openSample", "title": "Open Sample Policy", "category": "IAM Policy Analyzer" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "iamAnalyzer.analyzeFile", "when": "resourceExtname == .json || resourceExtname == .tf", "group": "navigation@9" }
+      ],
+      "explorer/context": [
+        { "command": "iamAnalyzer.analyzeFile", "when": "resourceExtname == .json || resourceExtname == .tf", "group": "z_iam@1" }
+      ]
+    },
+    "configuration": {
+      "title": "IAM Policy Analyzer",
+      "properties": {
+        "iamAnalyzer.diagnostics": { "type": "boolean", "default": true, "description": "Show policy findings in the Problems panel." },
+        "iamAnalyzer.minSeverity": { "type": "string", "default": "warning", "enum": ["critical", "serious", "warning", "info"], "description": "Lowest severity reported as a diagnostic." },
+        "iamAnalyzer.maxFiles": { "type": "number", "default": 4000, "description": "Maximum files scanned in the workspace view." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}
