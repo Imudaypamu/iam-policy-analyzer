@@ -1,5 +1,7 @@
 # 🛡 IAM Policy Analyzer
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/iam-policy-analyzer](https://github.com/Imudaypamu/iam-policy-analyzer)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![AWS](https://img.shields.io/badge/AWS-IAM-FF9900?logo=amazonaws&logoColor=white)
 
 **Catch over-privileged AWS IAM policies before they reach production.** IAM Policy Analyzer reviews identity, resource (bucket) and trust policies as you type. It flags admin wildcards, privilege-escalation combinations, S3 ARNs that silently never match, public principals and risky trust relationships. A dashboard shows an access-level matrix, a security score and a request simulator.
@@ -120,5 +122,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/iam-policy-analyzer](https://github.com/Imudaypamu/iam-policy-analyzer)
 <!-- common:end -->
